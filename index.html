@@ -1,0 +1,1915 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una sorpresa para Stefi</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #f8dce9;
+}
+
+.escenario {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: radial-gradient(ellipse, #fff 0%, #f9c9df 100%);
+}
+
+/* =========================
+   PAISAJE
+========================= */
+
+.paisaje {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: url("paisaje.png") center center / cover no-repeat;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.08);
+    filter: brightness(.55) saturate(.9);
+    overflow: hidden;
+}
+
+.paisaje.activo {
+    visibility: visible;
+    animation:
+        entradaPaisaje 3s ease-out forwards,
+        palpitarPaisaje 7s ease-in-out 3s infinite;
+}
+
+@keyframes entradaPaisaje {
+    0% {
+        opacity: 0;
+        transform: scale(1.08);
+        filter: brightness(.55) saturate(.9);
+    }
+    65% {
+        opacity: .9;
+        filter: brightness(.78) saturate(1.05);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: brightness(.82) saturate(1.12);
+    }
+}
+
+@keyframes palpitarPaisaje {
+    0%, 100% { filter: brightness(.82) saturate(1.12); }
+    50% { filter: brightness(.92) saturate(1.2); }
+}
+
+.paisaje::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 52% 10%, rgba(255,238,178,.22), transparent 23%),
+        radial-gradient(circle at 83% 36%, rgba(255,150,224,.16), transparent 25%),
+        linear-gradient(to bottom, rgba(15,13,55,.10), transparent 55%, rgba(10,15,45,.12));
+    opacity: 0;
+}
+
+.paisaje.activo::before {
+    animation: aparecerResplandor 3s ease forwards;
+}
+
+@keyframes aparecerResplandor {
+    to { opacity: 1; }
+}
+
+/* LUNA */
+
+.resplandor-luna {
+    position: absolute;
+    z-index: 2;
+    top: -8%;
+    left: 52%;
+    width: clamp(180px, 27vw, 390px);
+    aspect-ratio: 1;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle,
+        rgba(255,239,181,.38),
+        rgba(255,231,174,.17) 40%,
+        transparent 72%);
+    filter: blur(13px);
+    animation: respirarLuna 4s ease-in-out infinite;
+}
+
+@keyframes respirarLuna {
+    0%, 100% {
+        opacity: .55;
+        transform: translateX(-50%) scale(.92);
+    }
+    50% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1.12);
+    }
+}
+
+/* ESTRELLAS */
+
+.estrellas {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.estrella {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #fff9d9;
+    box-shadow: 0 0 6px 2px rgba(255,255,220,.9),
+                0 0 15px 5px rgba(185,190,255,.55);
+    animation: titilar 2s ease-in-out infinite;
+}
+
+.estrella:nth-child(1) { top:12%; left:12%; animation-delay:.2s; }
+.estrella:nth-child(2) { top:24%; left:31%; animation-delay:1s; }
+.estrella:nth-child(3) { top:16%; left:73%; animation-delay:.6s; }
+.estrella:nth-child(4) { top:38%; left:8%; animation-delay:1.5s; }
+.estrella:nth-child(5) { top:33%; left:61%; animation-delay:.4s; }
+.estrella:nth-child(6) { top:9%; left:88%; animation-delay:1.2s; }
+.estrella:nth-child(7) { top:43%; left:43%; animation-delay:.8s; }
+.estrella:nth-child(8) { top:28%; left:91%; animation-delay:1.7s; }
+.estrella:nth-child(9) { top:48%; left:22%; animation-delay:.3s; }
+.estrella:nth-child(10) { top:19%; left:48%; animation-delay:1.3s; }
+.estrella:nth-child(11) { top:7%; left:35%; animation-delay:.7s; }
+.estrella:nth-child(12) { top:29%; left:55%; animation-delay:1.8s; }
+.estrella:nth-child(13) { top:14%; left:65%; animation-delay:.9s; }
+.estrella:nth-child(14) { top:42%; left:82%; animation-delay:1.4s; }
+
+@keyframes titilar {
+    0%, 100% { opacity:.25; transform:scale(.65); }
+    50% { opacity:1; transform:scale(1.5); }
+}
+
+/* DESTELLOS */
+
+.destello {
+    position: absolute;
+    z-index: 3;
+    color: #fff9d9;
+    font-size: clamp(13px, 2vw, 25px);
+    text-shadow: 0 0 12px #fff5c2;
+    animation: girarDestello 4s ease-in-out infinite;
+}
+
+.destello1 { top:21%; left:17%; }
+.destello2 { top:36%; left:72%; animation-delay:1s; }
+.destello3 { top:13%; right:13%; animation-delay:2s; }
+.destello4 { top:45%; left:48%; animation-delay:1.5s; }
+.destello5 { top:26%; left:38%; animation-delay:.7s; }
+.destello6 { top:8%; left:80%; animation-delay:1.8s; }
+
+@keyframes girarDestello {
+    0%, 100% { opacity:.35; transform:rotate(0) scale(.7); }
+    50% { opacity:1; transform:rotate(45deg) scale(1.25); }
+}
+
+/* ESTRELLAS FUGACES */
+
+.lluvia-estrellas {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.estrella-fugaz {
+    position: absolute;
+    width: 110px;
+    height: 2px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.25), #fff9d9);
+    box-shadow: 0 0 9px 2px rgba(255,240,190,.8);
+    opacity: 0;
+    transform: rotate(-35deg);
+    animation: cruzarCielo 5s linear infinite;
+}
+
+.estrella-fugaz:nth-child(1) { top:17%; left:70%; animation-delay:1s; }
+.estrella-fugaz:nth-child(2) { top:30%; left:15%; animation-delay:4s; animation-duration:6s; }
+.estrella-fugaz:nth-child(3) { top:8%; left:45%; animation-delay:7s; animation-duration:5.5s; }
+.estrella-fugaz:nth-child(4) { top:38%; left:80%; animation-delay:10s; animation-duration:6s; }
+
+@keyframes cruzarCielo {
+    0% { opacity:0; transform:translate(0,0) rotate(-35deg); }
+    5% { opacity:1; }
+    18% { opacity:.9; }
+    25%, 100% {
+        opacity:0;
+        transform:translate(-250px,180px) rotate(-35deg);
+    }
+}
+
+/* PARTÍCULAS */
+
+.particulas {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.particula {
+    position: absolute;
+    bottom: -25px;
+    width: var(--tamano, 7px);
+    height: var(--tamano, 7px);
+    border-radius: 50%;
+    background: radial-gradient(circle, #fffde2, #ffe99a 40%, rgba(255,198,75,.25) 75%, transparent);
+    box-shadow: 0 0 8px 3px rgba(255,225,130,.75),
+                0 0 20px 5px rgba(255,190,70,.35);
+    opacity: 0;
+    animation: subirParticula var(--duracion, 8s) linear infinite;
+}
+
+.particula:nth-child(1) { left:5%; --tamano:7px; --duracion:8s; }
+.particula:nth-child(2) { left:12%; --tamano:10px; --duracion:9s; animation-delay:2s; }
+.particula:nth-child(3) { left:19%; --tamano:5px; --duracion:7s; animation-delay:4s; }
+.particula:nth-child(4) { left:27%; --tamano:8px; --duracion:10s; animation-delay:1s; }
+.particula:nth-child(5) { left:34%; --tamano:6px; --duracion:8s; animation-delay:5s; }
+.particula:nth-child(6) { left:42%; --tamano:11px; --duracion:9s; animation-delay:3s; }
+.particula:nth-child(7) { left:49%; --tamano:6px; --duracion:7s; animation-delay:6s; }
+.particula:nth-child(8) { left:56%; --tamano:9px; --duracion:10s; animation-delay:2s; }
+.particula:nth-child(9) { left:63%; --tamano:5px; --duracion:8s; animation-delay:4s; }
+.particula:nth-child(10) { left:70%; --tamano:10px; --duracion:9s; animation-delay:1s; }
+.particula:nth-child(11) { left:77%; --tamano:7px; --duracion:8s; animation-delay:5s; }
+.particula:nth-child(12) { left:84%; --tamano:11px; --duracion:10s; animation-delay:3s; }
+.particula:nth-child(13) { left:91%; --tamano:6px; --duracion:7s; animation-delay:6s; }
+.particula:nth-child(14) { left:97%; --tamano:8px; --duracion:9s; animation-delay:2s; }
+.particula:nth-child(15) { left:23%; --tamano:5px; --duracion:11s; animation-delay:7s; }
+.particula:nth-child(16) { left:59%; --tamano:8px; --duracion:8s; animation-delay:8s; }
+.particula:nth-child(17) { left:73%; --tamano:6px; --duracion:10s; animation-delay:6s; }
+.particula:nth-child(18) { left:39%; --tamano:9px; --duracion:9s; animation-delay:9s; }
+
+@keyframes subirParticula {
+    0% { transform:translateY(0) translateX(0) scale(.4); opacity:0; }
+    15% { opacity:.9; }
+    50% { transform:translateY(-45vh) translateX(18px) scale(1.1); opacity:1; }
+    85% { opacity:.7; }
+    100% { transform:translateY(-100vh) translateX(-15px) scale(.6); opacity:0; }
+}
+
+/* =========================
+   JORGE GIGANTE
+========================= */
+
+.jorge-container {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: min(680px, 75vw);
+    z-index: 10;
+    opacity: 0;
+    transform: translate(-50%, 100%);
+    animation: aparecerJorge 1.5s ease-out 1s forwards;
+    cursor: pointer;
+}
+
+.jorge {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+    -webkit-user-drag: none;
+    filter: drop-shadow(0 3px 5px rgba(90,45,65,.12));
+    animation: movimientoJorge 3s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+.jorge-mirada {
+    transform: translate(0,0) rotate(0deg);
+    transition: transform .18s ease-out;
+    will-change: transform;
+}
+
+@keyframes aparecerJorge {
+    from { opacity:0; transform:translate(-50%,100%); }
+    to { opacity:1; transform:translate(-50%,70px); }
+}
+
+@keyframes movimientoJorge {
+    0%, 100% { transform:translateY(0) rotate(0); }
+    25% { transform:translateY(-12px) rotate(-2deg); }
+    50% { transform:translateY(-20px) rotate(0); }
+    75% { transform:translateY(-12px) rotate(2deg); }
+}
+
+/* PRIMERA BURBUJA */
+
+.burbuja-entrada {
+    position: absolute;
+    top: 8%;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    z-index: 20;
+    opacity: 0;
+    animation: entradaBurbuja .9s ease-out 2.35s forwards;
+}
+
+.burbuja {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 15px 23px;
+    background: linear-gradient(145deg,#fff,#fff0f6);
+    border: 3px solid #ec82b0;
+    border-radius: 25px;
+    box-shadow: 0 6px 0 #d95b91, 0 10px 22px rgba(100,30,65,.25);
+    animation: flotarBurbuja 2s ease-in-out infinite;
+}
+
+.burbuja::after {
+    content: "";
+    position: absolute;
+    bottom: -13px;
+    left: 50%;
+    width: 22px;
+    height: 22px;
+    background: #fff0f6;
+    border-right: 3px solid #ec82b0;
+    border-bottom: 3px solid #ec82b0;
+    transform: translateX(-50%) rotate(45deg);
+}
+
+.texto-burbuja {
+    color: #c83278;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.emoji-burbuja {
+    font-size: 25px;
+    animation: reboteEmoji 1.5s ease-in-out infinite;
+}
+
+@keyframes entradaBurbuja {
+    0% { opacity:0; transform:translateX(-50%) scale(0); }
+    60% { opacity:1; transform:translateX(-50%) scale(1.15); }
+    80% { transform:translateX(-50%) scale(.93); }
+    100% { opacity:1; transform:translateX(-50%) scale(1); }
+}
+
+@keyframes flotarBurbuja {
+    0%,100% { transform:translateY(0) scale(1); }
+    25% { transform:translateY(-7px) scale(1.025,.98); }
+    50% { transform:translateY(-12px) scale(.99,1.025); }
+    75% { transform:translateY(-6px) scale(1.015,.99); }
+}
+
+@keyframes reboteEmoji {
+    0%,100% { transform:rotate(0) translateY(0); }
+    50% { transform:rotate(-12deg) translateY(-4px); }
+}
+
+.burbuja-oculta {
+    animation: salidaBurbuja .45s ease forwards !important;
+    pointer-events: none;
+}
+
+@keyframes salidaBurbuja {
+    to {
+        opacity:0;
+        transform:translateX(-50%) translateY(20px) scale(.6);
+    }
+}
+
+/* SEGUNDO MENSAJE */
+
+.segundo-mensaje {
+    position: absolute;
+    top: 45%;
+    left: 75%;
+    z-index: 30;
+    width: max-content;
+    max-width: 330px;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0);
+    pointer-events: none;
+}
+
+.segundo-mensaje.mostrar {
+    visibility: visible;
+    pointer-events: auto;
+    animation: aparecerSegundo .8s ease-out forwards;
+}
+
+@keyframes aparecerSegundo {
+    0% { opacity:0; transform:scale(0); }
+    65% { opacity:1; transform:scale(1.12); }
+    85% { transform:scale(.95); }
+    100% { opacity:1; transform:scale(1); }
+}
+
+.burbuja-segundo {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 17px;
+    padding: 19px 23px;
+    background: linear-gradient(145deg,#fff,#fff0f6);
+    border: 2px solid #e58ab2;
+    border-radius: 22px;
+    box-shadow: 0 5px 0 #d77ba5, 0 9px 22px rgba(100,30,65,.18);
+    animation: flotarSegundo 3s ease-in-out infinite;
+}
+
+.burbuja-segundo::before {
+    content: "";
+    position: absolute;
+    top: 25px;
+    left: -12px;
+    width: 20px;
+    height: 20px;
+    background: #fff;
+    border-left: 2px solid #e58ab2;
+    border-bottom: 2px solid #e58ab2;
+    transform: rotate(45deg);
+}
+
+.texto-segundo, .pregunta-segundo {
+    color: #c13f80;
+    font-size: 21px;
+    font-weight: bold;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.corazon-segundo {
+    display: inline-block;
+    animation: reboteEmoji 1.5s infinite;
+}
+
+.opciones-segundo {
+    display: flex;
+    justify-content: center;
+    gap: 13px;
+}
+
+.boton-si, .boton-no {
+    border: none;
+    padding: 7px 17px;
+    border-radius: 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform .2s ease, filter .2s ease;
+}
+
+.boton-si { background:#dff1e3; color:#398552; }
+.boton-no { background:#ffe0e3; color:#d34c5b; }
+
+.boton-si:hover, .boton-no:hover {
+    transform:scale(1.12);
+    filter:brightness(.97);
+}
+
+.boton-si:active, .boton-no:active {
+    transform:scale(.95);
+}
+
+@keyframes flotarSegundo {
+    0%,100% { transform:translateY(0); }
+    50% { transform:translateY(-7px); }
+}
+
+/* SALIDA DE JORGE GIGANTE */
+
+.jorge-container.saliendo {
+    animation: bajarJorge 1.2s ease-in forwards !important;
+    pointer-events: none;
+}
+
+@keyframes bajarJorge {
+    0% { opacity:1; transform:translate(-50%,70px); }
+    100% { opacity:0; transform:translate(-50%,120%); }
+}
+
+/* JORGE DE PIE */
+
+.jorge-accion {
+    position: absolute;
+    left: 50%;
+    bottom: 11%;
+    width: min(190px, 19vw);
+    height: min(260px, 43vh);
+    object-fit: contain;
+    object-position: bottom center;
+    transform: translateX(-50%);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 12;
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
+    transform-origin: bottom center;
+    filter: drop-shadow(0 4px 6px rgba(15,10,40,.35));
+}
+
+.jorge-accion.aparecer {
+    visibility: visible;
+    animation: aparecerJorgeDePie .8s ease-out forwards,
+               respirarJorge 3.5s ease-in-out .8s infinite;
+}
+
+@keyframes aparecerJorgeDePie {
+    from { opacity:0; transform:translate(-50%,22px) scale(.90); }
+    to { opacity:1; transform:translate(-50%,0) scale(1); }
+}
+
+@keyframes respirarJorge {
+    0%,100% { transform:translate(-50%,0) rotate(0); }
+    25% { transform:translate(-50%,-3px) rotate(-.5deg); }
+    50% { transform:translate(-50%,-7px) rotate(0); }
+    75% { transform:translate(-50%,-3px) rotate(.5deg); }
+}
+
+/* =========================
+   MENSAJES CENTRALES
+========================= */
+
+.capa-mensaje {
+    position: absolute;
+    inset: 0;
+    z-index: 15;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background: rgba(5,7,25,.30);
+    backdrop-filter: blur(0);
+    -webkit-backdrop-filter: blur(0);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+        opacity 1.4s ease,
+        backdrop-filter 1.8s ease,
+        background 1.8s ease,
+        visibility 1.4s;
+}
+
+.capa-mensaje.activa {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    background: rgba(5,7,25,.43);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.contenido-mensaje {
+    width: min(850px, 90%);
+    max-height: 90%;
+    overflow-y: auto;
+    text-align: center;
+    scrollbar-width: none;
+}
+
+.contenido-mensaje::-webkit-scrollbar {
+    display: none;
+}
+
+.contenido-mensaje.entrar {
+    animation: aparecerTexto 1s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+.contenido-mensaje.salir {
+    animation: desaparecerTexto .45s ease forwards;
+}
+
+@keyframes aparecerTexto {
+    0% {
+        opacity:0;
+        transform:translateY(28px) scale(.94);
+        filter:blur(5px);
+    }
+    100% {
+        opacity:1;
+        transform:translateY(0) scale(1);
+        filter:blur(0);
+    }
+}
+
+@keyframes desaparecerTexto {
+    to {
+        opacity:0;
+        transform:translateY(-20px) scale(.96);
+        filter:blur(5px);
+    }
+}
+
+.contador-mensaje {
+    display: block;
+    margin-bottom: 18px;
+    color: rgba(255,235,190,.75);
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+.detalle-mensaje {
+    display: block;
+    margin-bottom: 22px;
+    color: #ffe9b0;
+    font-family: Arial, sans-serif;
+    font-size: clamp(12px,1.5vw,16px);
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    text-shadow: 0 0 8px rgba(255,226,157,.9),
+                 0 0 20px rgba(255,203,111,.65);
+    animation: brilloDetalle 3s ease-in-out infinite;
+}
+
+.texto-central {
+    color: #fffdf2;
+    font-size: clamp(30px,5.5vw,65px);
+    line-height: 1.3;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-shadow: 0 0 5px rgba(255,255,255,.95),
+                 0 0 12px rgba(255,244,204,.9),
+                 0 0 25px rgba(255,214,142,.8),
+                 0 0 45px rgba(255,184,112,.55);
+    animation: brilloTexto 3s ease-in-out infinite;
+}
+
+.subtexto-central {
+    max-width: 720px;
+    margin: 22px auto 0;
+    color: #f5e9ff;
+    font-size: clamp(16px,2vw,22px);
+    line-height: 1.9;
+    letter-spacing: .4px;
+    white-space: pre-line;
+    text-shadow: 0 0 8px rgba(228,210,255,.8),
+                 0 0 18px rgba(196,164,255,.5);
+}
+
+.adornos-mensaje {
+    margin-top: 27px;
+    color: #ffe8b0;
+    font-size: 24px;
+    letter-spacing: 13px;
+    text-shadow: 0 0 10px #fff2c4,
+                 0 0 25px #ffce80;
+    animation: flotarAdornos 3s ease-in-out infinite;
+}
+
+@keyframes brilloTexto {
+    0%,100% {
+        filter:brightness(1);
+        text-shadow:0 0 5px rgba(255,255,255,.95),
+                    0 0 12px rgba(255,244,204,.9),
+                    0 0 25px rgba(255,214,142,.8),
+                    0 0 45px rgba(255,184,112,.55);
+    }
+    50% {
+        filter:brightness(1.25);
+        text-shadow:0 0 8px #fff,
+                    0 0 18px #fff4cc,
+                    0 0 35px #ffd68e,
+                    0 0 65px rgba(255,184,112,.8);
+    }
+}
+
+@keyframes brilloDetalle {
+    0%,100% { opacity:.7; }
+    50% { opacity:1; }
+}
+
+@keyframes flotarAdornos {
+    0%,100% { transform:translateY(0); opacity:.7; }
+    50% { transform:translateY(-6px); opacity:1; }
+}
+
+/* BOTÓN CONTINUAR */
+
+.controles-mensaje {
+    margin-top: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.boton-continuar {
+    position: relative;
+    min-width: 165px;
+    padding: 13px 25px;
+    border: 1px solid rgba(255,231,180,.8);
+    border-radius: 30px;
+    color: #fff8e7;
+    background: linear-gradient(135deg, rgba(255,220,160,.25), rgba(192,145,255,.25));
+    box-shadow: 0 0 18px rgba(255,220,160,.18),
+                inset 0 0 12px rgba(255,255,255,.08);
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s ease;
+    animation: flotarBoton 2.5s ease-in-out infinite;
+}
+
+.boton-continuar:hover {
+    transform: translateY(-4px) scale(1.06);
+    background: linear-gradient(135deg, rgba(255,220,160,.45), rgba(192,145,255,.4));
+    box-shadow: 0 0 25px rgba(255,220,160,.45);
+}
+
+.boton-continuar:active {
+    transform: scale(.96);
+}
+
+@keyframes flotarBoton {
+    0%,100% { box-shadow:0 0 15px rgba(255,220,160,.18); }
+    50% { box-shadow:0 0 25px rgba(255,220,160,.38); }
+}
+
+/* =========================
+   MENSAJE FINAL DE CUMPLEAÑOS
+========================= */
+
+.final-cumpleanos {
+    position: absolute;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    text-align: center;
+    background: rgba(7,8,30,.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 1.5s ease, visibility 1.5s ease;
+}
+
+.final-cumpleanos.visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.contenido-final {
+    width: min(850px, 95%);
+    opacity: 0;
+    transform: translateY(35px) scale(.9);
+}
+
+.final-cumpleanos.visible .contenido-final {
+    animation: entradaFinal 1.5s cubic-bezier(.2,.8,.2,1) .3s forwards;
+}
+
+@keyframes entradaFinal {
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.decoracion-final {
+    display: block;
+    margin-bottom: 25px;
+    color: #ffe6a6;
+    font-size: clamp(25px,5vw,42px);
+    letter-spacing: 15px;
+    text-shadow: 0 0 15px #ffdc91, 0 0 35px #ffbf69;
+    animation: flotarAdornos 3s ease-in-out infinite;
+}
+
+.etiqueta-final {
+    display: block;
+    margin-bottom: 20px;
+    color: #ffe9bd;
+    font-family: Arial, sans-serif;
+    font-size: clamp(12px,1.7vw,16px);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+}
+
+.titulo-final {
+    color: #fff9e9;
+    font-size: clamp(38px,8vw,88px);
+    line-height: 1.2;
+    text-shadow:
+        0 0 8px #fff,
+        0 0 20px #ffe6ad,
+        0 0 45px #ffc978,
+        0 0 75px rgba(255,184,112,.8);
+    animation: brilloCumple 3s ease-in-out infinite;
+}
+
+.nombre-final {
+    display: block;
+    margin-top: 10px;
+    color: #ffd9a0;
+    font-size: clamp(45px,9vw,100px);
+    font-style: italic;
+}
+
+.texto-final {
+    max-width: 650px;
+    margin: 30px auto 0;
+    color: #fff0e9;
+    font-size: clamp(16px,2.2vw,22px);
+    line-height: 1.8;
+    text-shadow: 0 0 12px rgba(255,225,220,.65);
+}
+
+.corazon-final {
+    display: block;
+    margin-top: 30px;
+    font-size: 35px;
+    animation: latirCorazon 1.5s ease-in-out infinite;
+}
+
+@keyframes brilloCumple {
+    0%,100% { filter:brightness(1); }
+    50% { filter:brightness(1.35); }
+}
+
+@keyframes latirCorazon {
+    0%,100% { transform:scale(1); }
+    50% { transform:scale(1.2); }
+}
+
+/* =========================
+   CELULARES
+========================= */
+
+@media (max-width:480px) {
+    .jorge-container {
+        width: min(180px,48vw);
+    }
+
+    .jorge-accion {
+        width: min(150px,37vw);
+        height: min(210px,35vh);
+        bottom: 13%;
+    }
+
+    .burbuja {
+        min-width:165px;
+        padding:16px 24px;
+    }
+
+    .texto-burbuja { font-size:19px; }
+    .emoji-burbuja { font-size:21px; }
+
+    .segundo-mensaje {
+        top:45%;
+        left:75%;
+        max-width:230px;
+    }
+
+    .burbuja-segundo {
+        padding:14px 13px;
+        gap:13px;
+    }
+
+    .texto-segundo, .pregunta-segundo { font-size:16px; }
+
+    .boton-si, .boton-no {
+        font-size:14px;
+        padding:6px 13px;
+    }
+
+    .capa-mensaje { padding:20px; }
+
+    .contenido-mensaje { width:100%; }
+
+    .contador-mensaje {
+        font-size:10px;
+        letter-spacing:3px;
+    }
+
+    .detalle-mensaje {
+        font-size:11px;
+        letter-spacing:3px;
+        margin-bottom:17px;
+    }
+
+    .texto-central {
+        font-size:clamp(28px,8vw,39px);
+        line-height:1.35;
+    }
+
+    .subtexto-central {
+        font-size:15px;
+        line-height:1.8;
+        margin-top:17px;
+    }
+
+    .adornos-mensaje {
+        font-size:19px;
+        margin-top:20px;
+    }
+
+    .controles-mensaje { margin-top:25px; }
+
+    .boton-continuar {
+        min-width:150px;
+        padding:12px 20px;
+        font-size:13px;
+    }
+
+    .final-cumpleanos { padding:20px; }
+
+    .etiqueta-final {
+        letter-spacing:3px;
+        font-size:11px;
+    }
+
+    .texto-final {
+        font-size:15px;
+        line-height:1.8;
+    }
+
+    .decoracion-final {
+        letter-spacing:9px;
+    }
+}
+
+
+/* =========================
+   ADAPTACIÓN PARA CELULARES
+   ========================= */
+
+/* Pantallas táctiles: evita resaltados y mejora los toques */
+button, .jorge-container {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+@media (max-width: 600px) {
+    html, body {
+        width: 100%;
+        height: 100%;
+        height: 100dvh;
+        overflow: hidden;
+    }
+
+    .escenario {
+        width: 100%;
+        height: 100%;
+        height: 100dvh;
+        min-height: 100%;
+        overflow: hidden;
+    }
+
+    /* El paisaje ocupa toda la pantalla sin deformarse */
+    .paisaje {
+        background-position: center center;
+        background-size: cover;
+    }
+
+    .resplandor-luna {
+        top: -5%;
+        width: clamp(150px, 48vw, 240px);
+    }
+
+    .estrella {
+        width: 4px;
+        height: 4px;
+    }
+
+    /* Jorge queda más grande y centrado en vertical */
+    .jorge-container {
+        width: min(340px, 78vw);
+        max-width: 78vw;
+        left: 50%;
+        bottom: 0;
+    }
+
+    @keyframes aparecerJorge {
+        from { opacity: 0; transform: translate(-50%, 100%); }
+        to   { opacity: 1; transform: translate(-50%, 52px); }
+    }
+
+    @keyframes bajarJorge {
+        0%   { opacity: 1; transform: translate(-50%, 52px); }
+        100% { opacity: 0; transform: translate(-50%, 120%); }
+    }
+
+    /* Primera burbuja: centrada y con tamaño cómodo */
+    .burbuja-entrada {
+        top: max(7%, env(safe-area-inset-top));
+        left: 50%;
+        max-width: 90vw;
+    }
+
+    .burbuja {
+        gap: 7px;
+        padding: 13px 19px;
+        border-width: 2px;
+        border-radius: 22px;
+    }
+
+    .texto-burbuja {
+        font-size: clamp(17px, 5vw, 21px);
+    }
+
+    .emoji-burbuja {
+        font-size: 21px;
+    }
+
+    /* El segundo diálogo deja de depender del tamaño de Jorge.
+       Así no se sale de la pantalla en móviles. */
+    .segundo-mensaje {
+        position: fixed;
+        top: max(14%, calc(env(safe-area-inset-top) + 12px));
+        left: 50%;
+        width: min(88vw, 340px);
+        max-width: 88vw;
+        transform: translateX(-50%) scale(0);
+        z-index: 30;
+    }
+
+    .segundo-mensaje.mostrar {
+        animation: aparecerSegundoMovil .8s ease-out forwards;
+    }
+
+    @keyframes aparecerSegundoMovil {
+        0%   { opacity: 0; transform: translateX(-50%) scale(0); }
+        65%  { opacity: 1; transform: translateX(-50%) scale(1.06); }
+        85%  { transform: translateX(-50%) scale(.97); }
+        100% { opacity: 1; transform: translateX(-50%) scale(1); }
+    }
+
+    .burbuja-segundo {
+        width: 100%;
+        padding: 16px 14px;
+        gap: 12px;
+        border-radius: 20px;
+    }
+
+    .burbuja-segundo::before {
+        display: none;
+    }
+
+    .texto-segundo,
+    .pregunta-segundo {
+        white-space: normal;
+        font-size: clamp(15px, 4.2vw, 18px);
+        line-height: 1.4;
+    }
+
+    .opciones-segundo {
+        gap: 12px;
+        width: 100%;
+    }
+
+    .boton-si,
+    .boton-no {
+        min-width: 88px;
+        min-height: 42px;
+        padding: 9px 18px;
+        font-size: 15px;
+    }
+
+    /* Jorge de pie se ajusta a la altura disponible */
+    .jorge-accion {
+        width: min(155px, 39vw);
+        height: min(220px, 32vh);
+        bottom: max(8%, env(safe-area-inset-bottom));
+    }
+
+    /* Tarjeta de mensajes: cabe en móvil y permite desplazarse
+       si el texto ocupa más espacio que la pantalla. */
+    .capa-mensaje {
+        padding:
+            max(18px, env(safe-area-inset-top))
+            16px
+            max(18px, env(safe-area-inset-bottom));
+    }
+
+    .contenido-mensaje {
+        width: 100%;
+        max-width: 520px;
+        max-height: 88dvh;
+        overflow-y: auto;
+        padding: 8px 2px 12px;
+        overscroll-behavior: contain;
+    }
+
+    .contador-mensaje {
+        margin-bottom: 13px;
+        font-size: 10px;
+        letter-spacing: 2.5px;
+    }
+
+    .detalle-mensaje {
+        margin-bottom: 16px;
+        font-size: 10px;
+        letter-spacing: 2.5px;
+        line-height: 1.6;
+    }
+
+    .texto-central {
+        font-size: clamp(27px, 8.2vw, 39px);
+        line-height: 1.2;
+        letter-spacing: 0;
+        overflow-wrap: break-word;
+    }
+
+    .subtexto-central {
+        max-width: 100%;
+        margin-top: 16px;
+        font-size: clamp(14px, 4vw, 16px);
+        line-height: 1.7;
+        letter-spacing: .1px;
+        overflow-wrap: break-word;
+    }
+
+    .adornos-mensaje {
+        margin-top: 18px;
+        font-size: 18px;
+        letter-spacing: 8px;
+    }
+
+    .controles-mensaje {
+        margin-top: 22px;
+        padding-bottom: 4px;
+    }
+
+    .boton-continuar {
+        min-width: 155px;
+        min-height: 44px;
+        padding: 12px 19px;
+        font-size: 13px;
+    }
+
+    /* Pantalla final: texto centrado y adaptable */
+    .final-cumpleanos {
+        padding:
+            max(20px, env(safe-area-inset-top))
+            18px
+            max(20px, env(safe-area-inset-bottom));
+    }
+
+    .contenido-final {
+        width: 100%;
+        max-width: 520px;
+        max-height: 88dvh;
+        overflow-y: auto;
+        padding: 10px 2px;
+        scrollbar-width: none;
+    }
+
+    .contenido-final::-webkit-scrollbar {
+        display: none;
+    }
+
+    .decoracion-final {
+        margin-bottom: 18px;
+        font-size: 28px;
+        letter-spacing: 9px;
+    }
+
+    .etiqueta-final {
+        margin-bottom: 16px;
+        font-size: 10px;
+        line-height: 1.7;
+        letter-spacing: 2.5px;
+    }
+
+    .titulo-final {
+        font-size: clamp(34px, 10vw, 50px);
+        line-height: 1.15;
+    }
+
+    .nombre-final {
+        margin-top: 8px;
+        font-size: clamp(48px, 14vw, 68px);
+    }
+
+    .texto-final {
+        margin-top: 22px;
+        font-size: clamp(14px, 4vw, 16px);
+        line-height: 1.7;
+    }
+
+    .corazon-final {
+        margin-top: 22px;
+        font-size: 30px;
+    }
+}
+
+/* Móviles pequeños */
+@media (max-width: 360px) {
+    .jorge-container {
+        width: 74vw;
+    }
+
+    .burbuja-segundo {
+        padding: 13px 11px;
+    }
+
+    .texto-central {
+        font-size: 27px;
+    }
+
+    .subtexto-central {
+        font-size: 13.5px;
+        line-height: 1.65;
+    }
+
+    .titulo-final {
+        font-size: 33px;
+    }
+
+    .texto-final {
+        font-size: 14px;
+    }
+}
+
+/* En móvil horizontal, aprovechamos el ancho y reducimos alturas */
+@media (max-width: 900px) and (orientation: landscape) {
+    .jorge-container {
+        width: min(250px, 42vh);
+    }
+
+    .burbuja-entrada {
+        top: 5%;
+    }
+
+    .segundo-mensaje {
+        top: 7%;
+        left: 68%;
+        width: min(300px, 42vw);
+    }
+
+    .jorge-accion {
+        width: min(115px, 22vh);
+        height: min(165px, 42vh);
+        bottom: 5%;
+    }
+
+    .contenido-mensaje,
+    .contenido-final {
+        max-height: 86dvh;
+    }
+
+    .texto-central {
+        font-size: clamp(25px, 5vh, 38px);
+    }
+
+    .subtexto-central,
+    .texto-final {
+        margin-top: 10px;
+        font-size: clamp(12px, 2.7vh, 15px);
+        line-height: 1.5;
+    }
+
+    .detalle-mensaje {
+        margin-bottom: 10px;
+    }
+
+    .adornos-mensaje,
+    .corazon-final {
+        margin-top: 12px;
+    }
+
+    .controles-mensaje {
+        margin-top: 12px;
+    }
+
+    .decoracion-final {
+        margin-bottom: 10px;
+    }
+
+    .etiqueta-final {
+        margin-bottom: 10px;
+    }
+}
+
+
+
+/* =========================
+   AJUSTES FINALES DE ESCENAS EN CELULAR
+   ========================= */
+@media (max-width: 600px) {
+    /* Primera escena: Jorge ocupa más espacio y queda un poco más arriba. */
+    .jorge-container {
+        width: min(430px, 94vw);
+        max-width: 94vw;
+    }
+
+    @keyframes aparecerJorge {
+        from { opacity: 0; transform: translate(-50%, 100%); }
+        to   { opacity: 1; transform: translate(-50%, 28px); }
+    }
+
+    /* El globo baja bastante para que no quede pegado al borde superior. */
+    .burbuja-entrada {
+        top: clamp(23%, calc(env(safe-area-inset-top) + 20%), 27%);
+        left: 50%;
+    }
+
+    /* Segunda escena: pegamos el diálogo a la parte superior de la pantalla,
+       respetando únicamente el espacio seguro del teléfono. */
+    .segundo-mensaje {
+        position: fixed;
+        /* Lo subimos por encima de Jorge: este elemento está dentro
+           de jorge-container, por eso necesita un desplazamiento negativo. */
+        top: -105%;
+        left: 50%;
+        width: min(88vw, 340px);
+        max-width: 88vw;
+    }
+}
+
+@media (max-width: 360px) {
+    .jorge-container {
+        width: 94vw;
+        max-width: 94vw;
+    }
+
+    .burbuja-entrada {
+        top: clamp(23%, calc(env(safe-area-inset-top) + 19%), 26%);
+    }
+
+    .segundo-mensaje {
+        top: -105%;
+        width: 90vw;
+        max-width: 90vw;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="escenario">
+
+    <!-- PAISAJE -->
+
+    <div class="paisaje" id="paisaje">
+
+        <div class="resplandor-luna"></div>
+
+        <div class="estrellas">
+            <span class="estrella"></span><span class="estrella"></span>
+            <span class="estrella"></span><span class="estrella"></span>
+            <span class="estrella"></span><span class="estrella"></span>
+            <span class="estrella"></span><span class="estrella"></span>
+            <span class="estrella"></span><span class="estrella"></span>
+            <span class="estrella"></span><span class="estrella"></span>
+            <span class="estrella"></span><span class="estrella"></span>
+        </div>
+
+        <span class="destello destello1">✧</span>
+        <span class="destello destello2">✦</span>
+        <span class="destello destello3">✧</span>
+        <span class="destello destello4">✦</span>
+        <span class="destello destello5">✧</span>
+        <span class="destello destello6">✦</span>
+
+        <div class="lluvia-estrellas">
+            <span class="estrella-fugaz"></span>
+            <span class="estrella-fugaz"></span>
+            <span class="estrella-fugaz"></span>
+            <span class="estrella-fugaz"></span>
+        </div>
+
+        <div class="particulas">
+            <span class="particula"></span><span class="particula"></span>
+            <span class="particula"></span><span class="particula"></span>
+            <span class="particula"></span><span class="particula"></span>
+            <span class="particula"></span><span class="particula"></span>
+            <span class="particula"></span><span class="particula"></span>
+            <span class="particula"></span><span class="particula"></span>
+            <span class="particula"></span><span class="particula"></span>
+            <span class="particula"></span><span class="particula"></span>
+            <span class="particula"></span><span class="particula"></span>
+        </div>
+
+    </div>
+
+    <!-- PRIMERA BURBUJA -->
+
+    <div class="burbuja-entrada" id="burbujaEntrada">
+        <div class="burbuja">
+            <span class="texto-burbuja">¡Aplástame!</span>
+            <span class="emoji-burbuja">💗</span>
+        </div>
+    </div>
+
+    <!-- JORGE GIGANTE -->
+
+    <div class="jorge-container" id="jorgeContainer">
+
+        <div class="jorge-mirada" id="jorgeMirada">
+            <img src="Jorge.png"
+                 alt="Monito asomándose con binoculares"
+                 class="jorge"
+                 draggable="false">
+        </div>
+
+        <!-- SEGUNDO MENSAJE -->
+
+        <div class="segundo-mensaje" id="segundoMensaje">
+            <div class="burbuja-segundo">
+
+                <div class="texto-segundo">
+                    Tengo una sorpresa para ti...
+                </div>
+
+                <div class="pregunta-segundo">
+                    ¿Quieres verla?
+                    <span class="corazon-segundo">💗</span>
+                </div>
+
+                <div class="opciones-segundo">
+                    <button class="boton-si" id="botonSi" type="button">
+                        ¡Sí!
+                    </button>
+
+                    <button class="boton-no" id="botonNo" type="button">
+                        No
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- JORGE DE PIE -->
+
+    <img src="jorgereposo.png"
+         alt="Jorge de pie"
+         class="jorge-accion"
+         id="jorgeAccion"
+         draggable="false">
+
+    <!-- MENSAJES CENTRALES -->
+
+    <div class="capa-mensaje" id="capaMensaje">
+
+        <div class="contenido-mensaje" id="contenidoMensaje">
+
+            <span class="contador-mensaje" id="contadorMensaje">
+                MENSAJE 01 DE 05
+            </span>
+
+            <span class="detalle-mensaje" id="detalleMensaje">
+                ✦ UNA PEQUEÑA SORPRESA ✦
+            </span>
+
+            <h1 class="texto-central" id="textoCentral">
+                Stefi...
+            </h1>
+
+            <p class="subtexto-central" id="subtextoCentral"></p>
+
+            <div class="adornos-mensaje">✧ ✦ ✧</div>
+
+            <div class="controles-mensaje">
+                <button class="boton-continuar" id="botonContinuar" type="button">
+                    Continuar ✨
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MENSAJE FINAL: NO CUENTA COMO MENSAJE 6 -->
+
+    <div class="final-cumpleanos" id="finalCumpleanos">
+
+        <div class="contenido-final">
+
+            <span class="decoracion-final">✧ ✦ ✧</span>
+
+            <span class="etiqueta-final">
+                UNA FECHA ESPECIAL PARA ALGUIEN ESPECIAL
+            </span>
+
+            <h2 class="titulo-final">
+                ¡Feliz cumpleaños!
+                <span class="nombre-final">Stefi</span>
+            </h2>
+
+            <p class="texto-final">
+                Que este nuevo año de vida esté lleno de alegría,
+                sueños cumplidos, momentos inolvidables y muchísimas
+                razones para sonreír.
+                <br>
+                ¡Que tengas un día tan bonito como tú! ♡
+            </p>
+
+            <span class="corazon-final">💗</span>
+
+        </div>
+
+    </div>
+
+    <!-- AUDIOS -->
+
+    <audio id="audioJorge" preload="auto">
+        <source src="jorge.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="musicaFondo" preload="auto" loop>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+</main>
+
+<script>
+
+/* =========================
+   CONFIGURACIÓN
+========================= */
+
+const INICIO_AUDIO = 1;
+const FINAL_AUDIO = 6;
+const TIEMPO_MENSAJE = 5000;
+
+/*
+=========================================
+   MENSAJES DE LA SORPRESA
+=========================================
+
+Son cinco mensajes.
+El cumpleaños aparece después como una
+escena independiente, sin contador.
+*/
+
+const mensajes = [
+
+    {
+        detalle: "✦ UNA PEQUEÑA SORPRESA ✦",
+        titulo: "Stefi...",
+        texto: "Hay personas que hacen que los días sean un poquito más especiales, simplemente por existir.\n\nY para demostrártelo, esta noche preparé algo igual de especial para ti."
+    },
+
+    {
+        detalle: "✧ UNAS PALABRAS PARA TI ✧",
+        titulo: "Quiero que sepas...",
+        texto: "Hay personas que, sin darse cuenta, hacen que los momentos más sencillos se vuelvan especiales. A veces basta una conversación, una llamada, una sonrisa o simplemente saber que están ahí.\n\nY tú tienes esa forma tan bonita de hacer que ciertos momentos permanezcan en la memoria, en los sueños y en cada rincón de mi vida."
+    },
+
+    {
+        detalle: "✦ ALGO QUE QUIERO DECIRTE ✦",
+        titulo: "Gracias por ser tú.",
+        texto: "Por tu forma de ser, por esos pequeños detalles y por convertir momentos sencillos en recuerdos tan bonitos.\n\nGracias por estar ahí para mí cuando más solo me sentía, por todo lo que has hecho por mí y, sobre todo, por nunca dejarme atrás.\n\nQuizás no te lo diga tan seguido como debería, pero valoro muchísimo cada cosa que has hecho y el hecho de haber podido contar contigo."
+    },
+
+    {
+        detalle: "✧ DE TODO CORAZÓN ✧",
+        titulo: "Nunca dejes de brillar.",
+        texto: "Espero que la vida te regale muchísimos motivos para sonreír, momentos inolvidables y personas que sepan valorar lo especial que eres.\n\nPersonas que te hagan sentir verdaderamente feliz, porque te mereces eso y muchísimo más de lo que podrías imaginar.\n\nPorque eres una gran chica, una gran amiga y, sobre todo, una gran persona. Y créeme, no lo digo por decirlo; he tenido la oportunidad de conocerte y ser testigo de ello. Ojalá nunca dudes de lo mucho que vales y de todo lo bonito que tienes para ofrecer al mundo."
+    },
+
+    {
+        detalle: "♡ CON MUCHO CARIÑO ♡",
+        titulo: "Esto es para ti.",
+        texto: "Ojalá esta pequeña sorpresa consiga sacarte una sonrisa. La preparé con mucho cariño, pensando en regalarte un momento diferente y bonito.\n\nEspero que sigas creciendo, alcanzando tus metas y cumpliendo cada uno de tus sueños. Pero, sobre todo, nunca olvides sonreír, disfrutar de cada etapa de tu vida y encontrar siempre motivos para ser feliz.\n\nGracias por todo lo bonito que me has dado, por cada momento compartido y por haber formado parte de tantos recuerdos que guardaré con mucho cariño.\n\nY, sobre todo, gracias por entender mis locuras, incluso aquellas que ni yo mismo sé cómo explicar. ♡"
+    }
+
+];
+
+/* =========================
+   ELEMENTOS
+========================= */
+
+const jorgeContainer = document.getElementById("jorgeContainer");
+const jorgeMirada = document.getElementById("jorgeMirada");
+const audioJorge = document.getElementById("audioJorge");
+const musicaFondo = document.getElementById("musicaFondo");
+const burbujaEntrada = document.getElementById("burbujaEntrada");
+const segundoMensaje = document.getElementById("segundoMensaje");
+const botonSi = document.getElementById("botonSi");
+const botonNo = document.getElementById("botonNo");
+const jorgeAccion = document.getElementById("jorgeAccion");
+const paisaje = document.getElementById("paisaje");
+
+const capaMensaje = document.getElementById("capaMensaje");
+const contenidoMensaje = document.getElementById("contenidoMensaje");
+const contadorMensaje = document.getElementById("contadorMensaje");
+const detalleMensaje = document.getElementById("detalleMensaje");
+const textoCentral = document.getElementById("textoCentral");
+const subtextoCentral = document.getElementById("subtextoCentral");
+const botonContinuar = document.getElementById("botonContinuar");
+const finalCumpleanos = document.getElementById("finalCumpleanos");
+
+let jorgeActivado = false;
+let intervaloVolumen = null;
+let mensajeActual = 0;
+let cambiandoMensaje = false;
+
+/* =========================
+   MOSTRAR SEGUNDO MENSAJE
+========================= */
+
+function mostrarSegundoMensaje() {
+    segundoMensaje.classList.add("mostrar");
+}
+
+/* =========================
+   AUDIO DE JORGE
+========================= */
+
+function reproducirFragmentoJorge() {
+
+    audioJorge.pause();
+
+    const iniciarAudio = () => {
+
+        audioJorge.currentTime = INICIO_AUDIO;
+
+        audioJorge.ontimeupdate = () => {
+
+            if (audioJorge.currentTime >= FINAL_AUDIO) {
+                audioJorge.pause();
+                audioJorge.ontimeupdate = null;
+                audioJorge.currentTime = FINAL_AUDIO;
+            }
+
+        };
+
+        audioJorge.play().then(() => {
+            mostrarSegundoMensaje();
+        }).catch((error) => {
+            console.error("No se pudo reproducir el audio:", error);
+            mostrarSegundoMensaje();
+        });
+
+    };
+
+    if (audioJorge.readyState >= 1) {
+        iniciarAudio();
+    } else {
+        audioJorge.addEventListener(
+            "loadedmetadata",
+            iniciarAudio,
+            { once: true }
+        );
+
+        audioJorge.load();
+    }
+}
+
+/* =========================
+   MÚSICA DE FONDO
+========================= */
+
+function reproducirMusicaFondo() {
+
+    musicaFondo.pause();
+    musicaFondo.currentTime = 0;
+    musicaFondo.volume = 0;
+
+    if (intervaloVolumen) {
+        clearInterval(intervaloVolumen);
+        intervaloVolumen = null;
+    }
+
+    musicaFondo.play().then(() => {
+
+        let volumen = 0;
+
+        intervaloVolumen = setInterval(() => {
+
+            volumen += 0.025;
+
+            if (volumen >= 0.35) {
+                volumen = 0.35;
+                clearInterval(intervaloVolumen);
+                intervaloVolumen = null;
+            }
+
+            musicaFondo.volume = volumen;
+
+        }, 150);
+
+    }).catch((error) => {
+        console.error("No se pudo reproducir la música:", error);
+    });
+
+}
+
+/* =========================
+   CLIC EN JORGE
+========================= */
+
+jorgeContainer.addEventListener("click", () => {
+
+    if (jorgeActivado) return;
+
+    jorgeActivado = true;
+
+    burbujaEntrada.classList.add("burbuja-oculta");
+
+    reproducirFragmentoJorge();
+
+});
+
+/* =========================
+   MOSTRAR UN MENSAJE
+========================= */
+
+function mostrarMensaje(indice) {
+
+    const mensaje = mensajes[indice];
+
+    contadorMensaje.textContent =
+        `MENSAJE ${String(indice + 1).padStart(2, "0")} DE ${String(mensajes.length).padStart(2, "0")}`;
+
+    detalleMensaje.textContent = mensaje.detalle;
+    textoCentral.textContent = mensaje.titulo;
+    subtextoCentral.textContent = mensaje.texto;
+
+    if (indice === mensajes.length - 1) {
+        botonContinuar.textContent = "Ver sorpresa final ✨";
+    } else {
+        botonContinuar.textContent = "Continuar ✨";
+    }
+
+}
+
+/* =========================
+   MOSTRAR EL FINAL
+========================= */
+
+function mostrarFinalCumpleanos() {
+
+    capaMensaje.classList.remove("activa");
+
+    contenidoMensaje.classList.remove("entrar");
+
+    setTimeout(() => {
+        finalCumpleanos.classList.add("visible");
+    }, 700);
+
+}
+
+/* =========================
+   TRANSICIÓN ENTRE MENSAJES
+========================= */
+
+function avanzarMensaje() {
+
+    if (cambiandoMensaje) return;
+
+    cambiandoMensaje = true;
+
+    contenidoMensaje.classList.remove("entrar");
+    contenidoMensaje.classList.add("salir");
+
+    setTimeout(() => {
+
+        /*
+        Si estamos en el último mensaje,
+        mostramos la escena de cumpleaños.
+        No creamos un mensaje número 6.
+        */
+
+        if (mensajeActual === mensajes.length - 1) {
+
+            mostrarFinalCumpleanos();
+            cambiandoMensaje = false;
+            return;
+
+        }
+
+        mensajeActual++;
+
+        mostrarMensaje(mensajeActual);
+
+        contenidoMensaje.classList.remove("salir");
+
+        void contenidoMensaje.offsetWidth;
+
+        contenidoMensaje.classList.add("entrar");
+
+        cambiandoMensaje = false;
+
+    }, 450);
+
+}
+
+/* BOTÓN CONTINUAR */
+
+botonContinuar.addEventListener("click", avanzarMensaje);
+
+/* =========================
+   BOTÓN SÍ
+========================= */
+
+botonSi.addEventListener("click", (event) => {
+
+    event.stopPropagation();
+
+    if (botonSi.disabled) return;
+
+    botonSi.disabled = true;
+    botonNo.disabled = true;
+
+    segundoMensaje.classList.remove("mostrar");
+    segundoMensaje.style.display = "none";
+
+    audioJorge.pause();
+    audioJorge.ontimeupdate = null;
+
+    reproducirMusicaFondo();
+
+    paisaje.classList.add("activo");
+
+    jorgeContainer.classList.add("saliendo");
+
+    setTimeout(() => {
+        jorgeAccion.src = "jorgereposo.png";
+        jorgeAccion.classList.add("aparecer");
+    }, 1250);
+
+    mensajeActual = 0;
+    mostrarMensaje(mensajeActual);
+
+    setTimeout(() => {
+
+        capaMensaje.classList.add("activa");
+        contenidoMensaje.classList.add("entrar");
+
+    }, TIEMPO_MENSAJE);
+
+});
+
+/* =========================
+   BOTÓN NO
+========================= */
+
+botonNo.addEventListener("click", (event) => {
+    event.stopPropagation();
+});
+
+/* =========================
+   MOVIMIENTO DE JORGE CON EL RATÓN
+========================= */
+
+document.addEventListener("pointermove", (event) => {
+
+    if (jorgeActivado) return;
+
+    const x = (event.clientX / window.innerWidth - 0.5) * 2;
+    const y = (event.clientY / window.innerHeight - 0.5) * 2;
+
+    const moverX = x * 10;
+    const moverY = y * 6;
+    const girar = x * 3;
+
+    jorgeMirada.style.transform =
+        `translate(${moverX}px, ${moverY}px) rotate(${girar}deg)`;
+
+});
+
+document.addEventListener("pointerleave", () => {
+
+    jorgeMirada.style.transform =
+        "translate(0, 0) rotate(0deg)";
+
+});
+
+</script>
+
+</body>
+</html>
